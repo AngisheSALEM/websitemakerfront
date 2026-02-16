@@ -1,0 +1,352 @@
+/* Variables CSS héritées de App.css */
+@import url('../../../App.css');
+
+/* Layout resets to avoid unwanted scroll and overflow */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+
+html, body, #root {
+    height: 100%;
+}
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0; /* remove default margin that can push content offscreen */
+    overflow: auto; /* prevent page scroll */
+}
+
+.settings-root {
+    /* Ensure the settings view fully fits the viewport */
+    min-height: 100dvh;
+    padding: calc(16px + env(safe-area-inset-top, 0)) 16px calc(16px + env(safe-area-inset-bottom, 0));
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: auto; /* Permet le scroll vertical si besoin */
+}
+
+.settings-root .settings-card {
+    width: 1000px;
+    max-width: 95vw;
+    /* Laisse la hauteur s'adapter au contenu */
+}
+
+.settings-root .settings-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.settings-root .settings-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+}
+
+.settings-root .btn-ghost {
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: inherit;
+    transition: background-color .15s ease, color .15s ease, transform .06s ease;
+}
+
+.settings-root .btn-ghost i {
+    font-size: 18px;
+}
+
+.btn-ghost:hover {
+    background: rgba(0,0,0,0.04);
+}
+
+:root[data-theme='dark'] .btn-ghost:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+.settings-root .btn-ghost:active {
+    transform: scale(0.98);
+}
+
+.settings-root .profile-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.settings-root .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--main), #ffb07f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 22px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.settings-root .profile-info {
+    flex: 1;
+}
+
+.settings-root .profile-info .name {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.settings-root .status-badge {
+    display: inline-block;
+    margin-top: 6px;
+    background: rgba(255, 151, 112, 0.12);
+    color: var(--main);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+}
+
+.settings-root .btn, .settings-root .btn-outline, .settings-root .save-setting-btn {
+    background: var(--main);
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.settings-root .btn:disabled, .settings-root .btn-outline:disabled, .settings-root .save-setting-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.settings-root .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.settings-root .save-setting-btn{
+    background: var(--main);
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.settings-root .section {
+    margin-top: 18px;
+}
+
+.settings-root .section h3 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.settings-root .row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.settings-root .options .radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.settings-root .options input[type='radio'] {
+    margin-right: 8px;
+}
+
+.settings-root .select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+}
+
+.settings-root .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.settings-root .info-item {
+    background: var(--surface);
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.settings-root .info-item .muted {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.settings-root .feedback-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.settings-root .feedback-row textarea {
+    min-height: 88px;
+    resize: none;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    font-family: inherit;
+}
+
+.settings-root .fb-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-root .progress-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* progress circle */
+.settings-root .progress-circle {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-root .progress-circle svg {
+    transform: rotate(-90deg);
+}
+
+.settings-root .progress-circle .pc-bg {
+    stroke: var(--border);
+}
+
+.settings-root .progress-circle .pc-fg {
+    stroke: var(--main);
+    transition: stroke-dasharray .2s linear;
+}
+
+.settings-root .progress-circle .pc-text {
+    position: absolute;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.settings-root hr {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0;
+    border-radius: 999px;
+}
+
+/* modal */
+.settings-root .modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.45);
+    z-index: 60;
+}
+
+.settings-root .modal {
+    width: 420px;
+    max-width: 92vw;
+    background: var(--surface);
+    padding: 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.settings-root .modal h3 {
+    margin-top: 0;
+}
+
+.settings-root .modal label {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.settings-root .modal input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.settings-root .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.settings-root .muted {
+    color: var(--muted);
+}
+
+/* small utilities */
+.select,
+input,
+textarea,
+.btn,
+.btn-outline {
+    font-family: inherit;
+}
+
+@media (max-width:640px) {
+    .settings-root .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Allow natural page scroll on small screens */
+    .settings-root body {
+        overflow: auto;
+    }
+
+    .settings-root {
+        min-height: auto;
+        height: auto;
+        padding: calc(12px + env(safe-area-inset-top, 0)) 12px calc(12px + env(safe-area-inset-bottom, 0));
+        overflow: auto; /* Permet le scroll vertical sur mobile aussi */
+    }
+
+    .settings-root .settings-card {
+        padding: 14px;
+        max-height: none;
+    }
+}

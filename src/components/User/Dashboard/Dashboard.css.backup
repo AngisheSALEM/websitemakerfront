@@ -1,0 +1,577 @@
+/* =============================================
+   Dashboard CSS - ISOLÉ ET SCOPÉ
+   Tous les styles sont préfixés avec . app
+   ============================================= */
+
+/* Variables CSS pour le Dashboard */
+. app {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .1);
+    --main: #ff9770;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --danger: #ef4444;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --radius: 12px;
+    
+    /* Layout */
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    overflow-x: hidden;
+    
+    /* Isolation CSS */
+    isolation: isolate;
+    
+    /* Grid Layout */
+    display: grid;
+    grid-template-columns: 340px 1fr;
+}
+
+/* Reset scopé au Dashboard */
+. app * {
+    box-sizing: border-box;
+}
+
+. app img {
+    max-width: 100%;
+    display: block;
+}
+
+. app a {
+    color: inherit;
+    text-decoration: none;
+}
+
+. app button {
+    cursor: pointer;
+    font: inherit;
+}
+
+. app input,
+. app select,
+. app textarea {
+    font: inherit;
+    color: inherit;
+}
+
+. app .visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+}
+
+/* Responsive - Grid */
+@media (max-width: 980px) {
+    . app {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Sidebar */
+. app .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+. app .sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Branding */
+. app .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    justify-content: space-between;
+}
+
+. app .brand i {
+    font-size: 28px;
+    color: var(--main);
+    transition: transform .3s ease;
+}
+
+. app .brand:hover i {
+    transform: rotate(8deg) scale(1.1);
+}
+
+. app .brand span {
+    font-weight: 500;
+    letter-spacing: .4px;
+    font-size: 1.1rem;
+}
+
+. app .close-sidebar {
+    display: none;
+}
+
+. app .close-sidebar i {
+    color: var(--muted);
+}
+
+/* Profile */
+. app .profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    transition: box-shadow .3s ease, transform .2s ease;
+}
+
+. app .profile:hover {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+    transform: translateY(-2px);
+}
+
+. app .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--main), #ffd4c6);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 600;
+}
+
+. app .name {
+    font-weight: 600;
+}
+
+/* Navigation */
+. app nav .section-title {
+    font-size: .78rem;
+    letter-spacing: .08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin: 16px 10px 8px;
+}
+
+. app .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+. app .nav-list li {
+    margin: 10px 0px;
+}
+
+. app .nav-item > a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 12px;
+    border-radius: 12px;
+    color: var(--text);
+    transition: background .3s ease, transform .2s ease;
+}
+
+. app .nav-item > a:hover {
+    background: rgba(255, 151, 112, .12);
+    transform: translateX(4px);
+}
+
+. app .nav-item.active > a {
+    background: rgba(255, 151, 112, .12);
+    transform: translateX(4px);
+    font-weight: 600;
+}
+
+. app .nav-item i {
+    font-size: 20px;
+    color: var(--main);
+}
+
+. app .create-projet-button {
+    background: #efefef;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+. app .create-projet-button:hover {
+    background: var(--main);
+    color: white;
+    border: 1px solid var(--main);
+}
+
+/* Main Content */
+. app . main,
+. app . content {
+    min-height: 100dvh;
+    overflow-y: auto;
+}
+
+/* Top Bar */
+. app .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+. app .search-bar {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+}
+
+. app .search-bar input {
+    width: 100%;
+    padding: 10px 12px 10px 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+}
+
+. app .search-bar i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+}
+
+/* Filters */
+. app .filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+. app .filters select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+/* Projects Grid */
+. app .projects-grid,
+. app . grid {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Empty State */
+. app . empty-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+. app . empty-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 151, 112, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+. app . empty-icon i {
+    font-size: 40px;
+    color: var(--main);
+}
+
+. app . empty-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+. app . empty-description {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 400px;
+    margin-bottom: 20px;
+}
+
+. app . create-first-project {
+    padding: 12px 24px;
+    background: var(--main);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+. app . create-first-project:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+. app .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+. app .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, .1);
+}
+
+/* Modals */
+. app .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+. app .modal {
+    background: var(--surface);
+    border-radius: var(--radius);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .2);
+}
+
+. app .modal header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+. app .modal .body {
+    padding: 20px;
+}
+
+. app .modal .footer {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+/* Forms */
+. app .field {
+    margin-bottom: 16px;
+}
+
+. app .field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+. app .field input,
+. app .field select,
+. app .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+}
+
+. app .field small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+. app .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+/* Buttons */
+. app .btn,
+. app . btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+. app .btn:hover {
+    background: var(--primary-dark);
+}
+
+. app .btn. secondary {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+. app .btn. secondary:hover {
+    background: var(--border);
+}
+
+. app .btn. danger {
+    background: var(--danger);
+}
+
+. app .icon-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: color .2s ease;
+}
+
+. app .icon-btn:hover {
+    color: var(--text);
+}
+
+/* Utilities */
+. app .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0;
+}
+
+. app .inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+    . app .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        width: 80%;
+        max-width: 340px;
+        z-index: 1001;
+        transition: left .3s ease;
+    }
+    
+    . app .sidebar. open {
+        left: 0;
+    }
+    
+    . app .close-sidebar {
+        display: block;
+    }
+    
+    . app .top-bar {
+        padding: 12px 16px;
+    }
+    
+    . app .projects-grid,
+    . app . grid {
+        padding: 16px;
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Page Loader */
+. app .page-loader {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity .3s ease;
+}
+
+. app .page-loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Toast notifications */
+. app #toasts {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10000;
+}
+
+. app .toast {
+    background: var(--surface);
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    margin-top: 12px;
+    animation: slideIn .3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

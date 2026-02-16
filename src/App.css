@@ -1,0 +1,152 @@
+
+/* =====================
+   Variables CSS Globales Centralisées
+   Utilisées par tous les composants (sauf Admin.css)
+   ===================== */
+
+
+
+   :root {
+    /* Couleurs principales */
+    --primary-color: #ff9770;
+    --primary-dark: #ff7b4d;
+    --main: #ff9770; /* Alias pour primary-color */
+    
+    /* Couleurs de statut */
+    --success-color: #52c41a;
+    --success: #16a34a; /* Version alternative */
+    --ok: #16a34a; /* Alias pour success */
+    --error-color: #ff4d4f;
+    --danger: #ef4444; /* Version alternative */
+    --err: #ef4444; /* Alias pour danger */
+    --warning: #f59e0b;
+    --warn: #f59e0b; /* Alias pour warning */
+    --info: #3b82f6;
+    --google-blue: #4285F4;
+    
+    /* Couleurs de fond */
+    --bg: #efefef; /* Fond principal app */
+    --light-gray: #f5f5f5; /* Fond alternatif */
+    --surface: #ffffff; /* Surfaces/cartes */
+    --panel: #ffffff; /* Panneaux */
+    --panel-2: #ffffff; /* Panneaux secondaires */
+    
+    /* Couleurs de texte */
+    --text-color: #2d3436; /* Texte principal (AuthForm) */
+    --text: #1f2937; /* Texte principal (Dashboard) */
+    --text-canevas: #0d1321; /* Texte principal (Canevas) */
+    --muted: #6b7280; /* Texte secondaire */
+    --muted-canevas: #5c667a; /* Texte secondaire (Canevas) */
+    
+    /* Bordures */
+    --border-color: #dfe6e9; /* Bordures (AuthForm) */
+    --border: #e5e7eb; /* Bordures (Dashboard) */
+    --border-canevas: #e6e8ef; /* Bordures (Canevas) */
+    
+    /* Ombres */
+    --shadow: 0 10px 20px rgba(0, 0, 0, .06);
+    --shadow-canevas: 0 10px 20px rgba(0, 0, 0, .08);
+    
+    /* Rayons de bordure */
+    --radius: 16px;
+    --radius-sm: 12px;
+    
+    /* Focus */
+    --focus: 0 0 0 3px rgba(255, 151, 112, .35);
+    
+    /* Grille (Canevas) */
+    --grid: rgba(0, 0, 0, .05);
+    --ff:#fff;
+    --greytext:#718096;
+       --ligne:#eaeaea;
+       --titre:#2d3748;
+       --top:#f0f0f0;
+       --bouton:#efefef;
+       --canvawrap:#f8f8f8;
+       
+    /* Skeleton Loader */
+    --skeleton-bg: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    --skeleton-shimmer-start: #e2e8f0;
+    --skeleton-shimmer-mid: #f1f5f9;
+    --skeleton-shimmer-end: #e2e8f0;
+    --skeleton-card-bg: #ffffff;
+    --skeleton-text: #475569;
+  }
+  
+  /* Support du thème sombre */
+  body.dark,
+  :root[data-theme='dark'] {
+    --bg: #0b0e14;
+    --surface: #121823;
+    --panel: #141922;
+    --panel-2: #0c1017;
+    --text: #e5e7eb;
+    --text-canevas: #e8eef7;
+    --muted: #9aa4b2;
+    --muted-canevas: #a2acbd;
+    --border: #1f2a37;
+    --border-canevas: #242b3a;
+    --shadow: 0 10px 20px rgba(0, 0, 0, .25);
+    --shadow-canevas: 0 12px 24px rgba(0, 0, 0, .25);
+    --focus: 0 0 0 3px rgba(255, 151, 112, .45);
+    --grid: rgba(255, 255, 255, .04);
+      --ff:#1e212fad;
+      --greytext:#ebeaeaea;
+      --ligne:#0b0e14;
+      --titre:#ebeaeaea;
+      --top:#49505d69;
+      --bouton:#49505d69;
+      --canvawrap:#0c1017;
+      
+    /* Skeleton Loader Dark */
+    --skeleton-bg: linear-gradient(135deg, #0b0e14 0%, #121823 100%);
+    --skeleton-shimmer-start: #1f2a37;
+    --skeleton-shimmer-mid: #2d3748;
+    --skeleton-shimmer-end: #1f2a37;
+    --skeleton-card-bg: #141922;
+    --skeleton-text: #9aa4b2;
+  }
+  
+  /* Reset et styles globaux pour l'application */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  /* Styles de base pour éviter les dépendances */
+  html, body {
+    height: 100%;
+    width: 100%;
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  
+  #root {
+    height: 100vh;
+    width: 100vw;
+  }
+  
+  /* Classe utilitaire pour les conteneurs d'application */
+  .app-root {
+    height: 100vh;
+    width: 100vw;
+    background: var(--bg);
+    color: var(--text);
+  }
+  
+  /* =====================
+     Styles globaux pour les éléments de formulaire
+     ===================== */
+  
+ 
+  /* Options du select */
+  select option {
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px;
+    
+  }
+  
+  /* Thème sombre - Ajustement de la flèche */
+ 
